@@ -1,0 +1,31 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rk3308-bs@1.3ghz.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 459 字节   sha256: 88ec3c9114a2b4054ca3c219fc27e287d38a670added5450e416dbe8f73623c8 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			opp-1200000000 {
+				opp-hz = <0x00 0x47868c00>;
+				opp-microvolt = <0x124f80 0x124f80 0x124f80>;
+				clock-latency-ns = <0x9c40>;
+				status = "okay";
+			};
+			opp-1296000000 {
+				opp-hz = <0x00 0x4d3f6400>;
+				opp-microvolt = <0x124f80 0x124f80 0x124f80>;
+				clock-latency-ns = <0x9c40>;
+				status = "okay";
+			};
+		};
+	};
+	__fixups__ {
+		cpu0_opp_table = "/fragment@0:target:0";
+	};
+};

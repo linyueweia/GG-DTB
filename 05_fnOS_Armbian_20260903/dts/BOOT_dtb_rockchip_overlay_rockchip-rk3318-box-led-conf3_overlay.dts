@@ -1,0 +1,436 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rockchip-rk3318-box-led-conf3.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 8346 字节   sha256: 52a8212266a7f659d74cd54664cfe5fad5c2cefefcb4eef7bac3d8316b0e24a5 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target-path = "/regulators/regulator@0";
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@1 {
+		target-path = "/regulators/regulator@1";
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@2 {
+		target-path = "/vdd-arm";
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@3 {
+		target-path = "/vdd-log";
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@4 {
+		target-path = "/xin32k";
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@5 {
+		target = <0xffffffff>;
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			clock-frequency = <0xf4240>;
+			i2c-scl-rising-time-ns = <0x53>;
+			i2c-scl-falling-time-ns = <0x05>;
+			status = "okay";
+			rk805@18 {
+				compatible = "rockchip,rk805";
+				reg = <0x18>;
+				status = "okay";
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-parent = <0xffffffff>;
+				interrupts = <0x06 0x08>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0xffffffff>;
+				rockchip,system-power-controller;
+				wakeup-source;
+				#clock-cells = <0x01>;
+				clock-output-names = "xin32k", "rk805-clkout2";
+				vcc1-supply = <0xffffffff>;
+				vcc2-supply = <0xffffffff>;
+				vcc3-supply = <0xffffffff>;
+				vcc4-supply = <0xffffffff>;
+				vcc5-supply = <0x01>;
+				vcc6-supply = <0x01>;
+				phandle = <0x03>;
+				rtc {
+					status = "okay";
+				};
+				pwrkey {
+					status = "okay";
+				};
+				gpio {
+					status = "okay";
+				};
+				regulators {
+					compatible = "rk805-regulator";
+					status = "okay";
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+					DCDC_REG1 {
+						regulator-name = "vdd_logic";
+						regulator-min-microvolt = <0xaae60>;
+						regulator-max-microvolt = <0x149970>;
+						regulator-ramp-delay = <0x30d4>;
+						regulator-boot-on;
+						regulator-always-on;
+						phandle = <0x06>;
+						regulator-state-mem {
+							regulator-on-in-suspend;
+							regulator-suspend-microvolt = <0xf4240>;
+						};
+					};
+					DCDC_REG2 {
+						regulator-name = "vdd_arm";
+						regulator-min-microvolt = <0xaae60>;
+						regulator-max-microvolt = <0x149970>;
+						regulator-ramp-delay = <0x30d4>;
+						regulator-boot-on;
+						regulator-always-on;
+						phandle = <0x07>;
+						regulator-state-mem {
+							regulator-on-in-suspend;
+							regulator-suspend-microvolt = <0xe7ef0>;
+						};
+					};
+					DCDC_REG3 {
+						regulator-name = "vcc_ddr";
+						regulator-boot-on;
+						regulator-always-on;
+						phandle = <0x08>;
+						regulator-state-mem {
+							regulator-on-in-suspend;
+						};
+					};
+					DCDC_REG4 {
+						regulator-name = "vccio_3v3";
+						regulator-min-microvolt = <0x325aa0>;
+						regulator-max-microvolt = <0x325aa0>;
+						regulator-boot-on;
+						regulator-always-on;
+						phandle = <0x01>;
+						regulator-state-mem {
+							regulator-on-in-suspend;
+							regulator-suspend-microvolt = <0x325aa0>;
+						};
+					};
+					LDO_REG1 {
+						regulator-name = "vccio_1v8";
+						regulator-min-microvolt = <0x1b7740>;
+						regulator-max-microvolt = <0x1b7740>;
+						regulator-boot-on;
+						regulator-always-on;
+						phandle = <0x05>;
+						regulator-state-mem {
+							regulator-on-in-suspend;
+							regulator-suspend-microvolt = <0x1b7740>;
+						};
+					};
+					LDO_REG2 {
+						regulator-name = "vcc_18emmc";
+						regulator-min-microvolt = <0x1b7740>;
+						regulator-max-microvolt = <0x1b7740>;
+						regulator-boot-on;
+						regulator-always-on;
+						phandle = <0x04>;
+						regulator-state-mem {
+							regulator-on-in-suspend;
+							regulator-suspend-microvolt = <0x1b7740>;
+						};
+					};
+					LDO_REG3 {
+						regulator-name = "vdd_11";
+						regulator-min-microvolt = <0x10c8e0>;
+						regulator-max-microvolt = <0x10c8e0>;
+						regulator-boot-on;
+						regulator-always-on;
+						phandle = <0x09>;
+						regulator-state-mem {
+							regulator-on-in-suspend;
+							regulator-suspend-microvolt = <0x10c8e0>;
+						};
+					};
+				};
+			};
+		};
+	};
+	fragment@6 {
+		target = <0xffffffff>;
+		__overlay__ {
+			leds {
+				ir-led {
+					rockchip,pins = <0x02 0x12 0x00 0xffffffff>;
+					phandle = <0x02>;
+				};
+			};
+		};
+	};
+	fragment@7 {
+		target = <0xffffffff>;
+		__overlay__ {
+			pinctrl-names = "default";
+			pinctrl-0 = <0x02>;
+			working {
+				gpios = <0x03 0x00 0x01>;
+				linux,default-trigger = "mmc2";
+				default-state = "off";
+				mode = <0x23>;
+			};
+		};
+	};
+	fragment@8 {
+		target = <0xffffffff>;
+		__overlay__ {
+			vccio1-supply = <0x01>;
+			vccio2-supply = <0x04>;
+			vccio3-supply = <0x01>;
+			vccio4-supply = <0x05>;
+			vccio5-supply = <0x01>;
+			vccio6-supply = <0x01>;
+			pmuio-supply = <0x01>;
+		};
+	};
+	fragment@9 {
+		target-path = "/";
+		__overlay__ {
+			gpio-keys {
+				compatible = "gpio-keys";
+				phandle = <0x0a>;
+				power {
+					label = "Power button";
+					linux,code = <0x74>;
+					gpios = <0xffffffff 0x15 0x00>;
+				};
+			};
+		};
+	};
+	fragment@10 {
+		target = <0xffffffff>;
+		__overlay__ {
+			center-supply = <0x06>;
+		};
+	};
+	fragment@11 {
+		target = <0xffffffff>;
+		__overlay__ {
+			mali-supply = <0x06>;
+		};
+	};
+	fragment@12 {
+		target = <0xffffffff>;
+		__overlay__ {
+			vcodec-supply = <0x06>;
+		};
+	};
+	fragment@13 {
+		target = <0xffffffff>;
+		__overlay__ {
+			cpu-supply = <0x07>;
+		};
+	};
+	fragment@14 {
+		target = <0xffffffff>;
+		__overlay__ {
+			cpu-supply = <0x07>;
+		};
+	};
+	fragment@15 {
+		target = <0xffffffff>;
+		__overlay__ {
+			cpu-supply = <0x07>;
+		};
+	};
+	fragment@16 {
+		target = <0xffffffff>;
+		__overlay__ {
+			cpu-supply = <0x07>;
+		};
+	};
+	fragment@17 {
+		target = <0xffffffff>;
+		__overlay__ {
+			vin-supply = <0x01>;
+		};
+	};
+	fragment@18 {
+		target = <0xffffffff>;
+		__overlay__ {
+			vmmc-supply = <0x01>;
+			vqmmc-supply = <0x04>;
+		};
+	};
+	fragment@19 {
+		target = <0xffffffff>;
+		__overlay__ {
+			vref-supply = <0x05>;
+		};
+	};
+	fragment@20 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@21 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@22 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@23 {
+		target = <0xffffffff>;
+		__overlay__ {
+			rockchip,default-sample-phase = <0x70>;
+			sd-uhs-sdr50;
+			mmc-pwrseq = <0xffffffff>;
+			status = "okay";
+		};
+	};
+	fragment@24 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	__symbols__ {
+		rk805 = "/fragment@5/__overlay__/rk805@18";
+		vdd_logic = "/fragment@5/__overlay__/rk805@18/regulators/DCDC_REG1";
+		vdd_arm = "/fragment@5/__overlay__/rk805@18/regulators/DCDC_REG2";
+		vcc_ddr = "/fragment@5/__overlay__/rk805@18/regulators/DCDC_REG3";
+		vcc_io = "/fragment@5/__overlay__/rk805@18/regulators/DCDC_REG4";
+		rk805_vcc_io = "/fragment@5/__overlay__/rk805@18/regulators/DCDC_REG4";
+		vdd_18 = "/fragment@5/__overlay__/rk805@18/regulators/LDO_REG1";
+		vcc_18 = "/fragment@5/__overlay__/rk805@18/regulators/LDO_REG1";
+		vcc_18emmc = "/fragment@5/__overlay__/rk805@18/regulators/LDO_REG2";
+		vdd_11 = "/fragment@5/__overlay__/rk805@18/regulators/LDO_REG3";
+		ir_led = "/fragment@6/__overlay__/leds/ir-led";
+		gpio_keys = "/fragment@9/__overlay__/gpio-keys";
+	};
+	__fixups__ {
+		i2c1 = "/fragment@5:target:0";
+		gpio2 = "/fragment@5/__overlay__/rk805@18:interrupt-parent:0", "/fragment@9/__overlay__/gpio-keys/power:gpios:0";
+		pmic_int_l = "/fragment@5/__overlay__/rk805@18:pinctrl-0:0";
+		vcc_sys = "/fragment@5/__overlay__/rk805@18:vcc1-supply:0", "/fragment@5/__overlay__/rk805@18:vcc2-supply:0", "/fragment@5/__overlay__/rk805@18:vcc3-supply:0", "/fragment@5/__overlay__/rk805@18:vcc4-supply:0";
+		pinctrl = "/fragment@6:target:0";
+		pcfg_pull_none = "/fragment@6/__overlay__/leds/ir-led:rockchip,pins:12";
+		gpio_led = "/fragment@7:target:0";
+		io_domains = "/fragment@8:target:0";
+		dmc = "/fragment@10:target:0";
+		gpu = "/fragment@11:target:0";
+		vpu = "/fragment@12:target:0";
+		cpu0 = "/fragment@13:target:0";
+		cpu1 = "/fragment@14:target:0";
+		cpu2 = "/fragment@15:target:0";
+		cpu3 = "/fragment@16:target:0";
+		vcc_sd = "/fragment@17:target:0";
+		emmc = "/fragment@18:target:0";
+		saradc = "/fragment@19:target:0";
+		pwm0 = "/fragment@20:target:0";
+		pwm1 = "/fragment@21:target:0";
+		sdio = "/fragment@22:target:0";
+		sdio_ext = "/fragment@23:target:0";
+		sdio_pwrseq = "/fragment@23/__overlay__:mmc-pwrseq:0";
+		sdmmc_ext = "/fragment@24:target:0";
+	};
+	__local_fixups__ {
+		fragment@5 {
+			__overlay__ {
+				rk805@18 {
+					vcc5-supply = <0x00>;
+					vcc6-supply = <0x00>;
+				};
+			};
+		};
+		fragment@7 {
+			__overlay__ {
+				pinctrl-0 = <0x00>;
+				working {
+					gpios = <0x00>;
+				};
+			};
+		};
+		fragment@8 {
+			__overlay__ {
+				vccio1-supply = <0x00>;
+				vccio2-supply = <0x00>;
+				vccio3-supply = <0x00>;
+				vccio4-supply = <0x00>;
+				vccio5-supply = <0x00>;
+				vccio6-supply = <0x00>;
+				pmuio-supply = <0x00>;
+			};
+		};
+		fragment@10 {
+			__overlay__ {
+				center-supply = <0x00>;
+			};
+		};
+		fragment@11 {
+			__overlay__ {
+				mali-supply = <0x00>;
+			};
+		};
+		fragment@12 {
+			__overlay__ {
+				vcodec-supply = <0x00>;
+			};
+		};
+		fragment@13 {
+			__overlay__ {
+				cpu-supply = <0x00>;
+			};
+		};
+		fragment@14 {
+			__overlay__ {
+				cpu-supply = <0x00>;
+			};
+		};
+		fragment@15 {
+			__overlay__ {
+				cpu-supply = <0x00>;
+			};
+		};
+		fragment@16 {
+			__overlay__ {
+				cpu-supply = <0x00>;
+			};
+		};
+		fragment@17 {
+			__overlay__ {
+				vin-supply = <0x00>;
+			};
+		};
+		fragment@18 {
+			__overlay__ {
+				vmmc-supply = <0x00>;
+				vqmmc-supply = <0x00>;
+			};
+		};
+		fragment@19 {
+			__overlay__ {
+				vref-supply = <0x00>;
+			};
+		};
+	};
+};

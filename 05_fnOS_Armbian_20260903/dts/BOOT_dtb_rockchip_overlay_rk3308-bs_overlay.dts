@@ -1,0 +1,45 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rk3308-bs.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 688 字节   sha256: 1a8bdf26448532db9ada5b49efc33d8f3979604c8d1caa8140847b71bbf461dc */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			opp-408000000 {
+				opp-hz = <0x00 0x18519600>;
+				opp-microvolt = <0xcf850 0xcf850 0x124f80>;
+				clock-latency-ns = <0x9c40>;
+				opp-suspend;
+			};
+			opp-600000000 {
+				opp-hz = <0x00 0x23c34600>;
+				opp-microvolt = <0xdbba0 0xdbba0 0x124f80>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-816000000 {
+				opp-hz = <0x00 0x30a32c00>;
+				opp-microvolt = <0xf4240 0xf4240 0x124f80>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-1008000000 {
+				opp-hz = <0x00 0x3c14dc00>;
+				opp-microvolt = <0x112a88 0x112a88 0x124f80>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-1104000000 {
+				opp-hz = <0x00 0x41cdb400>;
+				opp-microvolt = <0x124f80 0x124f80 0x124f80>;
+				clock-latency-ns = <0x9c40>;
+			};
+		};
+	};
+	__fixups__ {
+		cpu0_opp_table = "/fragment@0:target:0";
+	};
+};

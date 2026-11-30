@@ -1,0 +1,22 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rockchip-rk3328-opp-1.4ghz.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 301 字节   sha256: b468e8294a86a7a7f0fe80d9415dc1d4f25928ab432053b705efde7f9a89167e */
+/* model: (无) */
+
+/ {
+	compatible = "rockchip,rk3328";
+	fragment@0 {
+		target-path = "/opp_table0";
+		__overlay__ {
+			opp-1392000000 {
+				opp-hz = <0x00 0x52f83c00>;
+				opp-microvolt = <0x155cc0>;
+				clock-latency-ns = <0x9c40>;
+			};
+		};
+	};
+};

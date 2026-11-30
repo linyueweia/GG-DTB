@@ -1,0 +1,231 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 24.04 (QT6 + LVDS 1920x1080)  |  2025-09-25 */
+/* 源镜像: GB_A588_Ubuntu2404_20250925-113444_QT6_lvds1920x1080_v0.2.img */
+/* 来源位置: rootfs:/usr/lib/linux-image-6.1.84/rockchip/overlay/rk3588s-lubancat-4-xl9535-overlay.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 3958 字节   sha256: dd2ae9af18586fd41d5764e5f5dcefd17537306df779a9b47317a7f25b56f1e1 */
+/* model: (无) */
+
+/ {
+	compatible = "rockchip,rk3588";
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0xffffffff>;
+			xl9535@21 {
+				compatible = "nxp,pca9535";
+				reg = <0x21>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x01>;
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-parent = <0xffffffff>;
+				interrupts = <0x00 0x08>;
+				#interrupt-cells = <0x02>;
+				interrupt-controller;
+				phandle = <0x02>;
+			};
+		};
+	};
+	fragment@1 {
+		target-path = "/";
+		__overlay__ {
+			Keys {
+				compatible = "gpio-keys";
+				pinctrl-names = "default";
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				status = "okay";
+				Key0 {
+					label = "KEY_0";
+					linux,code = <0x0b>;
+					gpio-hog;
+					gpios = <0x02 0x03 0x01>;
+					interrupt-parent = <0x02>;
+					interrupts = <0x03 0x08>;
+				};
+				Key1 {
+					label = "KEY_1";
+					linux,code = <0x02>;
+					gpio-hog;
+					gpios = <0x02 0x04 0x01>;
+					interrupt-parent = <0x02>;
+					interrupts = <0x04 0x08>;
+				};
+				Key2 {
+					label = "KEY_2";
+					linux,code = <0x03>;
+					gpio-hog;
+					gpios = <0x02 0x05 0x01>;
+					interrupt-parent = <0x02>;
+					interrupts = <0x05 0x08>;
+				};
+			};
+			Coder_sw {
+				compatible = "gpio-keys";
+				status = "okay";
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				coder_sw {
+					label = "coder_sw";
+					linux,code = <0x04>;
+					debounce-interval = <0x05>;
+					gpios = <0x02 0x07 0x01>;
+					interrupt-parent = <0x02>;
+					interrupts = <0x07 0x08>;
+				};
+			};
+			Coder_A {
+				compatible = "gpio-keys";
+				status = "okay";
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				coder_A {
+					label = "coder_A";
+					linux,code = <0xfa>;
+					debounce-interval = <0x01>;
+					gpios = <0x02 0x0c 0x00>;
+					interrupt-parent = <0x02>;
+					interrupts = <0x0c 0x01>;
+				};
+			};
+			Coder_B {
+				compatible = "gpio-keys";
+				status = "okay";
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				coder_B {
+					label = "coder_B";
+					linux,code = <0xfb>;
+					debounce-interval = <0x01>;
+					gpios = <0x02 0x0d 0x00>;
+					interrupt-parent = <0x02>;
+					interrupts = <0x0d 0x01>;
+				};
+			};
+			Coder_C {
+				compatible = "gpio-keys";
+				status = "okay";
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				coder_C {
+					label = "coder_C";
+					linux,code = <0xfc>;
+					debounce-interval = <0x01>;
+					gpios = <0x02 0x0e 0x00>;
+					interrupt-parent = <0x02>;
+					interrupts = <0x0e 0x01>;
+				};
+			};
+		};
+	};
+	fragment@2 {
+		target-path = "/";
+		__overlay__ {
+			dht11 {
+				#address-cells = <0x01>;
+				#size-cells = <0x01>;
+				compatible = "fire,temphum_dht11";
+				pinctrl-names = "default";
+				pinctrl-0 = <0x03>;
+				linux,open-drain;
+				dht11_pin = <0xffffffff 0x10 0x00>;
+				status = "okay";
+			};
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			xl9535 {
+				pinctrl_xl9535 {
+					rockchip,pins = <0x01 0x00 0x00 0xffffffff>;
+					phandle = <0x01>;
+				};
+			};
+			dht11 {
+				pinctrl_dht11 {
+					rockchip,pins = <0x03 0x10 0x00 0xffffffff>;
+					phandle = <0x03>;
+				};
+			};
+		};
+	};
+	__symbols__ {
+		xl9535 = "/fragment@0/__overlay__/xl9535@21";
+		pinctrl_xl9535 = "/fragment@3/__overlay__/xl9535/pinctrl_xl9535";
+		pinctrl_dht11 = "/fragment@3/__overlay__/dht11/pinctrl_dht11";
+	};
+	__fixups__ {
+		i2c6 = "/fragment@0:target:0";
+		i2c6m3_xfer = "/fragment@0/__overlay__:pinctrl-0:0";
+		gpio1 = "/fragment@0/__overlay__/xl9535@21:interrupt-parent:0";
+		gpio3 = "/fragment@2/__overlay__/dht11:dht11_pin:0";
+		pinctrl = "/fragment@3:target:0";
+		pcfg_pull_none = "/fragment@3/__overlay__/xl9535/pinctrl_xl9535:rockchip,pins:12";
+		pcfg_pull_up = "/fragment@3/__overlay__/dht11/pinctrl_dht11:rockchip,pins:12";
+	};
+	__local_fixups__ {
+		fragment@0 {
+			__overlay__ {
+				xl9535@21 {
+					pinctrl-0 = <0x00>;
+				};
+			};
+		};
+		fragment@1 {
+			__overlay__ {
+				Keys {
+					Key0 {
+						gpios = <0x00>;
+						interrupt-parent = <0x00>;
+					};
+					Key1 {
+						gpios = <0x00>;
+						interrupt-parent = <0x00>;
+					};
+					Key2 {
+						gpios = <0x00>;
+						interrupt-parent = <0x00>;
+					};
+				};
+				Coder_sw {
+					coder_sw {
+						gpios = <0x00>;
+						interrupt-parent = <0x00>;
+					};
+				};
+				Coder_A {
+					coder_A {
+						gpios = <0x00>;
+						interrupt-parent = <0x00>;
+					};
+				};
+				Coder_B {
+					coder_B {
+						gpios = <0x00>;
+						interrupt-parent = <0x00>;
+					};
+				};
+				Coder_C {
+					coder_C {
+						gpios = <0x00>;
+						interrupt-parent = <0x00>;
+					};
+				};
+			};
+		};
+		fragment@2 {
+			__overlay__ {
+				dht11 {
+					pinctrl-0 = <0x00>;
+				};
+			};
+		};
+	};
+};

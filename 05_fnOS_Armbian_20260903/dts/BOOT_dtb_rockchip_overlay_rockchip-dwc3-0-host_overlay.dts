@@ -1,0 +1,21 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rockchip-dwc3-0-host.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 272 字节   sha256: 3503791631fb805d7d75a1a20b4a6ccc26157c938687650f89f182cf7ebdc5e1 */
+/* model: (无) */
+
+/ {
+	compatible = "rockchip,rk3399";
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			dr_mode = "host";
+		};
+	};
+	__fixups__ {
+		usbdrd_dwc3_0 = "/fragment@0:target:0";
+	};
+};

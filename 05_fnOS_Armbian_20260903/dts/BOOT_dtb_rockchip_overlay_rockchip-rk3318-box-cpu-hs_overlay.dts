@@ -1,0 +1,23 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rockchip-rk3318-box-cpu-hs.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 291 字节   sha256: 377d5d13fda472e0ce9dff22c6f9a722d7b97f115bdca15166ca8e12663067f1 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target-path = "/opp_table0/opp-1200000000";
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@1 {
+		target-path = "/opp_table0/opp-1296000000";
+		__overlay__ {
+			status = "okay";
+		};
+	};
+};

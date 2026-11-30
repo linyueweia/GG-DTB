@@ -1,0 +1,30 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rockchip-w1-gpio.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 491 字节   sha256: 601c6da9316b6901100c58a502b6c9ae45f37afae121ec72693fb55a07863765 */
+/* model: (无) */
+
+/ {
+	compatible = "rockchip,rk3399";
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			onewire@0 {
+				compatible = "w1-gpio";
+				pinctrl-names = "default";
+				gpios = <0xffffffff 0x04 0x00 0xae>;
+				status = "okay";
+				phandle = <0x01>;
+			};
+		};
+	};
+	__symbols__ {
+		w1 = "/fragment@0/__overlay__/onewire@0";
+	};
+	__fixups__ {
+		gpio1 = "/fragment@0/__overlay__/onewire@0:gpios:0";
+	};
+};

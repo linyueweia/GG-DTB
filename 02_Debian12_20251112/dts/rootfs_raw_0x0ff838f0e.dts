@@ -1,0 +1,63 @@
+/dts-v1/;
+
+/* GG-DTB  |  Debian 12 (Xfce 桌面)  |  2025-11-12 */
+/* 源镜像: GB-RK3588-debian12-20251112-141314-xfce-v01-ALL-A-CM.img */
+/* 来源位置: rootfs:raw@0xff838f0e */
+/* 类型: 内嵌 / 残留块 */
+/* dtb 大小: 1330 字节   sha256: e8f3490efc9b0b1c22006697d55fdbf5ed30f449d4979316c92e0abd4fb87840 */
+/* model: Rockchip RK3399PRO NPU */
+
+/ {
+	compatible = "rockchip,rk3399pro-npu";
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	model = "Rockchip RK3399PRO NPU";
+	aliases {
+		serial2 = "/serial@ff550000";
+	};
+	dmc {
+		compatible = "rockchip,rk1808-dmc";
+		u-boot,dm-pre-reloc;
+	};
+	syscon@fe000000 {
+		compatible = "rockchip,rk1808-grf", "syscon", "simple-mfd";
+		reg = <0x00 0xfe000000 0x00 0x1000>;
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		u-boot,dm-pre-reloc;
+		phandle = <0x08>;
+	};
+	syscon@fe020000 {
+		compatible = "rockchip,rk1808-pmugrf", "syscon", "simple-mfd";
+		reg = <0x00 0xfe020000 0x00 0x1000>;
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		u-boot,dm-pre-reloc;
+		phandle = <0x73>;
+	};
+	clock-controller@ff350000 {
+		compatible = "rockchip,rk1808-cru";
+		reg = <0x00 0xff350000 0x00 0x5000>;
+		rockchip,grf = <0x08>;
+		#clock-cells = <0x01>;
+		#reset-cells = <0x01>;
+		u-boot,dm-pre-reloc;
+		phandle = <0x02>;
+	};
+	serial@ff550000 {
+		compatible = "rockchip,rk1808-uart", "snps,dw-apb-uart";
+		reg = <0x00 0xff550000 0x00 0x100>;
+		interrupts = <0x00 0x0f 0x04>;
+		clocks = <0x02 0x3e 0x02 0x103>;
+		reg-shift = <0x02>;
+		reg-io-width = <0x04>;
+		dmas = <0x1b 0x04 0x1b 0x05>;
+		dma-names = "tx", "rx";
+		status = "okay";
+		u-boot,dm-pre-reloc;
+		clock-frequency = <0x16e3600>;
+	};
+	chosen {
+		stdout-path = "/serial@ff550000";
+	};
+};

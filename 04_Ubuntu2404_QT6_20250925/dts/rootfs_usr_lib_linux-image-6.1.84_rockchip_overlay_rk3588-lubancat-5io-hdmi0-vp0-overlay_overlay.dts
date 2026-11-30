@@ -1,0 +1,85 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 24.04 (QT6 + LVDS 1920x1080)  |  2025-09-25 */
+/* 源镜像: GB_A588_Ubuntu2404_20250925-113444_QT6_lvds1920x1080_v0.2.img */
+/* 来源位置: rootfs:/usr/lib/linux-image-6.1.84/rockchip/overlay/rk3588-lubancat-5io-hdmi0-vp0-overlay.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 1712 字节   sha256: 0626b516553b22fc4b7acf13e32a4f2d35fadd4c4bbfd020ed483b3b0be55028 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			hdmi0-sound {
+				status = "okay";
+				compatible = "rockchip,hdmi";
+				rockchip,mclk-fs = <0x80>;
+				rockchip,card-name = "rockchip-hdmi1";
+				rockchip,cpu = <0xffffffff>;
+				rockchip,codec = <0xffffffff>;
+				rockchip,jack-det;
+				phandle = <0x01>;
+			};
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			connect = <0xffffffff>;
+		};
+	};
+	fragment@2 {
+		target = <0xffffffff>;
+		__overlay__ {
+			enable-gpios = <0xffffffff 0x04 0x00>;
+			cec-enable = "true";
+			status = "okay";
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@4 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@5 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@6 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@7 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	__symbols__ {
+		hdmi0_sound = "/fragment@0/__overlay__/hdmi0-sound";
+	};
+	__fixups__ {
+		i2s5_8ch = "/fragment@0/__overlay__/hdmi0-sound:rockchip,cpu:0", "/fragment@7:target:0";
+		hdmi0 = "/fragment@0/__overlay__/hdmi0-sound:rockchip,codec:0", "/fragment@2:target:0";
+		route_hdmi0 = "/fragment@1:target:0";
+		vp0_out_hdmi0 = "/fragment@1/__overlay__:connect:0";
+		gpio1 = "/fragment@2/__overlay__:enable-gpios:0";
+		hdptxphy_hdmi0 = "/fragment@3:target:0";
+		hdmi0_in_vp0 = "/fragment@4:target:0";
+		hdmi0_in_vp1 = "/fragment@5:target:0";
+		hdmi0_in_vp2 = "/fragment@6:target:0";
+	};
+};

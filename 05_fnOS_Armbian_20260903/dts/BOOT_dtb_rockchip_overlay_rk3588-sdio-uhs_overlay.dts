@@ -1,0 +1,23 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rk3588-sdio-uhs.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 302 字节   sha256: e1b9e63c62080c583b8de50c5306830408cada0264607c9f2417b0b28c23a914 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			max-frequency = <0xbebc200>;
+			sd-uhs-ddr50;
+			sd-uhs-sdr50;
+			sd-uhs-sdr104;
+		};
+	};
+	__fixups__ {
+		sdio = "/fragment@0:target:0";
+	};
+};

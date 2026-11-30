@@ -1,0 +1,91 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 24.04 (QT6 + LVDS 1920x1080)  |  2025-09-25 */
+/* 源镜像: GB_A588_Ubuntu2404_20250925-113444_QT6_lvds1920x1080_v0.2.img */
+/* 来源位置: rootfs:/usr/lib/linux-image-6.1.84/rockchip/overlay/rk3588-lubancat-5io-cam5-ov8858-1632x1224-30fps-overlay.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 1507 字节   sha256: 10734c01407d16ac9ede910cb151eb475fda3b5d9c529cdc4b4d31fa1da249e5 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			rockchip,ov8858-capture-mode = <0x01>;
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@4 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@5 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@6 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@7 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@8 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@9 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@10 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@11 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	__fixups__ {
+		i2c8 = "/fragment@0:target:0";
+		dphy5_ov8858 = "/fragment@1:target:0";
+		csi2_dphy5 = "/fragment@3:target:0";
+		mipi5_csi2 = "/fragment@4:target:0";
+		rkcif = "/fragment@5:target:0";
+		rkcif_mipi_lvds5 = "/fragment@6:target:0";
+		rkcif_mipi_lvds5_sditf = "/fragment@7:target:0";
+		rkcif_mmu = "/fragment@8:target:0";
+		rkisp1 = "/fragment@9:target:0";
+		isp1_mmu = "/fragment@10:target:0";
+		rkisp1_vir2 = "/fragment@11:target:0";
+	};
+};

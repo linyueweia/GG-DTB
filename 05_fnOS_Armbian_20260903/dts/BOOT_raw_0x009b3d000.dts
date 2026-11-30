@@ -1,0 +1,20 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:raw@0x9b3d000 */
+/* 类型: 内嵌 / 残留块 */
+/* dtb 大小: 224 字节   sha256: b7c5e007f6dda707132877c77198c73d561dcf2a6582531d1c51dd83d17f6e2e */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "diabled";
+		};
+	};
+	__fixups__ {
+		gmac1 = "/fragment@0:target:0";
+	};
+};

@@ -1,0 +1,24 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rk3588-uart7-m1-ctsn-rtsn.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 441 字节   sha256: a705129c776238e294f24a449151591c57a799b4287b7d993247555d8132ef5b */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			pinctrl-0 = <0xffffffff 0xffffffff 0xffffffff>;
+		};
+	};
+	__fixups__ {
+		uart7 = "/fragment@0:target:0";
+		uart7m1_xfer = "/fragment@0/__overlay__:pinctrl-0:0";
+		uart7m1_ctsn = "/fragment@0/__overlay__:pinctrl-0:4";
+		uart7m1_rtsn = "/fragment@0/__overlay__:pinctrl-0:8";
+	};
+};

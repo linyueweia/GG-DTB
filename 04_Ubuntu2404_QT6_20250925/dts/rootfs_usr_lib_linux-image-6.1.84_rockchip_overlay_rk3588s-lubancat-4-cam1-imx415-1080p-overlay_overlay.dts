@@ -1,0 +1,98 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 24.04 (QT6 + LVDS 1920x1080)  |  2025-09-25 */
+/* 源镜像: GB_A588_Ubuntu2404_20250925-113444_QT6_lvds1920x1080_v0.2.img */
+/* 来源位置: rootfs:/usr/lib/linux-image-6.1.84/rockchip/overlay/rk3588s-lubancat-4-cam1-imx415-1080p-overlay.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 1633 字节   sha256: 1559a1a2e0c6448514332e996a5aa21a426b227254c5011ca1d91c9de18202d7 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			rockchip,imx415-capture-mode = <0x01>;
+		};
+	};
+	fragment@2 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@4 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@5 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@6 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@7 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@8 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@9 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@10 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@11 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	__fixups__ {
+		i2c5 = "/fragment@0:target:0";
+		dcphy1_imx415 = "/fragment@1:target:0";
+		csi2_dcphy1 = "/fragment@2:target:0";
+		mipi1_csi2 = "/fragment@3:target:0";
+		mipi_dcphy1 = "/fragment@4:target:0";
+		rkcif = "/fragment@5:target:0";
+		rkcif_mipi_lvds1 = "/fragment@6:target:0";
+		rkcif_mipi_lvds1_sditf = "/fragment@7:target:0";
+		rkcif_mmu = "/fragment@8:target:0";
+		rkisp0 = "/fragment@9:target:0";
+		isp0_mmu = "/fragment@10:target:0";
+		rkisp0_vir1 = "/fragment@11:target:0";
+	};
+};

@@ -1,0 +1,129 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 22.04 (GNOME + RT 内核)  |  2025-12-23 */
+/* 源镜像: GB-RK3588-ubuntu22.04-20251223-101344-gnome-rt-kernel-v01-ALL-A-CM.img */
+/* 来源位置: uboot:FIT header */
+/* 类型: FIT 容器头 */
+/* dtb 大小: 2560 字节   sha256: 0dba9970a7e891322e5238f221d9ed785258480b643c34859293b67052eca92d */
+/* model: (无) */
+
+/memreserve/	0x00007fc793737000 0x0000000000000a00;
+
+/ {
+	version = <0x00>;
+	totalsize = <0xf0600>;
+	timestamp = <0x6949fade>;
+	description = "FIT Image with ATF/OP-TEE/U-Boot/MCU";
+	#address-cells = <0x01>;
+	images {
+		uboot {
+			data-size = <0x931df>;
+			data-position = <0x1200>;
+			description = "U-Boot";
+			type = "standalone";
+			arch = "arm64";
+			os = "U-Boot";
+			compression = "gzip";
+			load = <0x200000>;
+			digest {
+				value = <0x7af76705 0xb860cbe4 0xa868e967 0x32b51481 0xf070327e 0x17790a75 0xf4031e6c 0x3a2287f7>;
+				algo = "sha256";
+			};
+			hash {
+				value = <0x53feff83 0x25308c1b 0x257a120 0x7cdea09f 0xf9cef940 0x9dd44127 0x1a8194e8 0x9650aebd>;
+				algo = "sha256";
+			};
+		};
+		atf-1 {
+			data-size = <0x116c6>;
+			data-position = <0x94400>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "gzip";
+			load = <0x40000>;
+			hash {
+				value = <0x40cb627b 0xbfc7d2c8 0x29754ea3 0x2a77bf9c 0x118c9a75 0x25b6495a 0x8d2c9bfe 0x53167252>;
+				algo = "sha256";
+			};
+			digest {
+				value = <0xd2f9701d 0xa56e184b 0xe6c9509 0x7f093d19 0x126052b8 0x27c06821 0xf5ad4619 0xc959786c>;
+				algo = "sha256";
+			};
+		};
+		atf-2 {
+			data-size = <0x9000>;
+			data-position = <0xa5c00>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0xff100000>;
+			hash {
+				value = <0x8899b101 0x50f0bcfc 0x8fdb06f9 0x510a5ab2 0x5884bbcb 0x874baf1b 0x31564409 0xa786a53c>;
+				algo = "sha256";
+			};
+		};
+		atf-3 {
+			data-size = <0x6000>;
+			data-position = <0xaec00>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0xf0000>;
+			hash {
+				value = <0xb2af21b5 0x499777f 0x862cc9d8 0xd6ca9707 0x248694b7 0x39badbe8 0x75e3b683 0x4ae77e0d>;
+				algo = "sha256";
+			};
+		};
+		optee {
+			data-size = <0x39143>;
+			data-position = <0xb4c00>;
+			description = "OP-TEE";
+			type = "firmware";
+			arch = "arm64";
+			os = "op-tee";
+			compression = "gzip";
+			load = <0x8400000>;
+			digest {
+				value = <0x76eeb0b4 0x8d3dbbbb 0xac798835 0x5de4d07a 0x6d0bc71f 0xbbe88033 0x3fffba9a 0xfb7b7e6b>;
+				algo = "sha256";
+			};
+			hash {
+				value = <0x73af32df 0x66e09394 0xbaba2b0b 0x4fb84980 0x17a52762 0x6cd6d23b 0xeccb07ee 0x1bff771a>;
+				algo = "sha256";
+			};
+		};
+		fdt {
+			data-size = <0x22a3>;
+			data-position = <0xede00>;
+			description = "U-Boot dtb";
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			hash {
+				value = <0xa434b1c4 0xfe1fe989 0x156b3b53 0x572daa76 0xe0342fbc 0xf2503fd4 0x807ad30f 0x8da2ce71>;
+				algo = "sha256";
+			};
+		};
+	};
+	configurations {
+		default = "conf";
+		conf {
+			description = "rk3588-evb";
+			rollback-index = <0x00>;
+			firmware = "atf-1";
+			loadables = "uboot", "atf-2", "atf-3", "optee";
+			fdt = "fdt";
+			signature {
+				algo = "sha256,rsa2048";
+				key-name-hint = "dev";
+				sign-images = "firmware", "loadables", "fdt";
+			};
+		};
+	};
+};

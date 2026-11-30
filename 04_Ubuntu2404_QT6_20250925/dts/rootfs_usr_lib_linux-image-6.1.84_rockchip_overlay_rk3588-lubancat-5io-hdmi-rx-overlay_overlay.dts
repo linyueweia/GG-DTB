@@ -1,0 +1,74 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 24.04 (QT6 + LVDS 1920x1080)  |  2025-09-25 */
+/* 源镜像: GB_A588_Ubuntu2404_20250925-113444_QT6_lvds1920x1080_v0.2.img */
+/* 来源位置: rootfs:/usr/lib/linux-image-6.1.84/rockchip/overlay/rk3588-lubancat-5io-hdmi-rx-overlay.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 1767 字节   sha256: a25e1a7145c2046f531f672253e86984109b2cea93e17910d937ae6324fea1a3 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			#sound-dai-cells = <0x01>;
+			hpd-trigger-level = <0x01>;
+			hdmirx-det-gpios = <0xffffffff 0x1a 0x01>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0xffffffff 0x01>;
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@2 {
+		target-path = "/";
+		__overlay__ {
+			hdmiin-sound {
+				status = "okay";
+				compatible = "rockchip,hdmi";
+				rockchip,mclk-fs = <0x80>;
+				rockchip,format = "i2s";
+				rockchip,bitclock-master = <0xffffffff>;
+				rockchip,frame-master = <0xffffffff>;
+				rockchip,card-name = "rockchip,hdmiin";
+				rockchip,cpu = <0xffffffff>;
+				rockchip,codec = <0xffffffff 0x00>;
+				rockchip,jack-det;
+			};
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			hdmirx {
+				hdmirx-det {
+					rockchip,pins = <0x01 0x1a 0x00 0xffffffff>;
+					phandle = <0x01>;
+				};
+			};
+		};
+	};
+	__symbols__ {
+		hdmirx_det = "/fragment@3/__overlay__/hdmirx/hdmirx-det";
+	};
+	__fixups__ {
+		hdmirx_ctrler = "/fragment@0:target:0", "/fragment@2/__overlay__/hdmiin-sound:rockchip,bitclock-master:0", "/fragment@2/__overlay__/hdmiin-sound:rockchip,frame-master:0", "/fragment@2/__overlay__/hdmiin-sound:rockchip,codec:0";
+		gpio1 = "/fragment@0/__overlay__:hdmirx-det-gpios:0";
+		hdmim1_rx = "/fragment@0/__overlay__:pinctrl-0:0";
+		i2s7_8ch = "/fragment@1:target:0", "/fragment@2/__overlay__/hdmiin-sound:rockchip,cpu:0";
+		pinctrl = "/fragment@3:target:0";
+		pcfg_pull_up = "/fragment@3/__overlay__/hdmirx/hdmirx-det:rockchip,pins:12";
+	};
+	__local_fixups__ {
+		fragment@0 {
+			__overlay__ {
+				pinctrl-0 = <0x04>;
+			};
+		};
+	};
+};

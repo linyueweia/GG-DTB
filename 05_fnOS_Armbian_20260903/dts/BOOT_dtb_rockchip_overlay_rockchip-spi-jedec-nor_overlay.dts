@@ -1,0 +1,79 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rockchip-spi-jedec-nor.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 1314 字节   sha256: 00db348ab81fd57791dc853948aeef432ab4fd513750b71f8cfe536e3edc2304 */
+/* model: (无) */
+
+/ {
+	compatible = "rockchip,rk3399";
+	fragment@0 {
+		target-path = "/aliases";
+		__overlay__ {
+			spi0 = "/spi@ff1c0000";
+			spi1 = "/spi@ff1d0000";
+			spi2 = "/spi@ff1e0000";
+			spi3 = "/spi@ff1f0000";
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			spiflash@0 {
+				compatible = "jedec,spi-nor";
+				reg = <0x00>;
+				spi-max-frequency = <0x989680>;
+				status = "disabled";
+			};
+		};
+	};
+	fragment@2 {
+		target = <0xffffffff>;
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			spiflash@0 {
+				compatible = "jedec,spi-nor";
+				reg = <0x00>;
+				spi-max-frequency = <0x989680>;
+				status = "disabled";
+			};
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			spiflash@0 {
+				compatible = "jedec,spi-nor";
+				reg = <0x00>;
+				spi-max-frequency = <0x989680>;
+				status = "disabled";
+			};
+		};
+	};
+	fragment@4 {
+		target = <0xffffffff>;
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			spiflash@0 {
+				compatible = "jedec,spi-nor";
+				reg = <0x00>;
+				spi-max-frequency = <0x989680>;
+				status = "disabled";
+			};
+		};
+	};
+	__fixups__ {
+		spi0 = "/fragment@1:target:0";
+		spi1 = "/fragment@2:target:0";
+		spi2 = "/fragment@3:target:0";
+		spi3 = "/fragment@4:target:0";
+	};
+};

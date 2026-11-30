@@ -1,0 +1,82 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rk3568-opp-2.2ghz.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 1457 字节   sha256: b222a87c32cf92eeddd5b363d3c3d5c9fc5b97be6f8c8e6c09e4bf883e071b8d */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			clocks = <0xffffffff 0x0a>;
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			clocks = <0xffffffff 0x0a>;
+		};
+	};
+	fragment@2 {
+		target = <0xffffffff>;
+		__overlay__ {
+			clocks = <0xffffffff 0x0a>;
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			clocks = <0xffffffff 0x0a>;
+		};
+	};
+	fragment@4 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "diabled";
+		};
+	};
+	fragment@5 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "diabled";
+		};
+	};
+	fragment@6 {
+		target = <0xffffffff>;
+		__overlay__ {
+			regulator-min-microvolt = <0xadf34>;
+			regulator-max-microvolt = <0x1535b0>;
+		};
+	};
+	fragment@7 {
+		target = <0xffffffff>;
+		__overlay__ {
+			opp-2088000000 {
+				opp-hz = <0x00 0x7c745a00>;
+				opp-microvolt = <0x124f80>;
+			};
+			opp-2184000000 {
+				opp-hz = <0x00 0x822d3200>;
+				opp-microvolt = <0x1312d0>;
+			};
+			opp-2208000000 {
+				opp-hz = <0x00 0x839b6800>;
+				opp-microvolt = <0x137478>;
+			};
+		};
+	};
+	__fixups__ {
+		cpu0 = "/fragment@0:target:0";
+		cru = "/fragment@0/__overlay__:clocks:0", "/fragment@1/__overlay__:clocks:0", "/fragment@2/__overlay__:clocks:0", "/fragment@3/__overlay__:clocks:0";
+		cpu1 = "/fragment@1:target:0";
+		cpu2 = "/fragment@2:target:0";
+		cpu3 = "/fragment@3:target:0";
+		scmi = "/fragment@4:target:0";
+		scmi_shmem = "/fragment@5:target:0";
+		vdd_cpu = "/fragment@6:target:0";
+		cpu0_opp_table = "/fragment@7:target:0";
+	};
+};

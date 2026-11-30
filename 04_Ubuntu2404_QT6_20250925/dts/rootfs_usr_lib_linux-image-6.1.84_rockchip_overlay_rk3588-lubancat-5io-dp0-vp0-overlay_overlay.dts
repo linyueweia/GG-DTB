@@ -1,0 +1,75 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 24.04 (QT6 + LVDS 1920x1080)  |  2025-09-25 */
+/* 源镜像: GB_A588_Ubuntu2404_20250925-113444_QT6_lvds1920x1080_v0.2.img */
+/* 来源位置: rootfs:/usr/lib/linux-image-6.1.84/rockchip/overlay/rk3588-lubancat-5io-dp0-vp0-overlay.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 1446 字节   sha256: 44668951925099e3e92dd7e4e3ac6ea902c6e18d08e2d25edaaad32055d03d89 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			dp0-sound {
+				status = "okay";
+				compatible = "rockchip,hdmi";
+				rockchip,card-name = "rockchip-dp0";
+				rockchip,mclk-fs = <0x200>;
+				rockchip,cpu = <0xffffffff>;
+				rockchip,codec = <0xffffffff 0x01>;
+				rockchip,jack-det;
+				phandle = <0x01>;
+			};
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			connect = <0xffffffff>;
+		};
+	};
+	fragment@2 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@4 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@5 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@6 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	__symbols__ {
+		dp0_sound = "/fragment@0/__overlay__/dp0-sound";
+	};
+	__fixups__ {
+		spdif_tx2 = "/fragment@0/__overlay__/dp0-sound:rockchip,cpu:0", "/fragment@6:target:0";
+		dp0 = "/fragment@0/__overlay__/dp0-sound:rockchip,codec:0", "/fragment@2:target:0";
+		route_dp0 = "/fragment@1:target:0";
+		vp0_out_dp0 = "/fragment@1/__overlay__:connect:0";
+		dp0_in_vp0 = "/fragment@3:target:0";
+		dp0_in_vp1 = "/fragment@4:target:0";
+		dp0_in_vp2 = "/fragment@5:target:0";
+	};
+};

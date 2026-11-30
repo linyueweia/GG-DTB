@@ -1,0 +1,22 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rk3588-pwm14-m0.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 311 字节   sha256: 9ba94f76f13de706ffd183d3d854344714846e9a10198d90ef9afb7152e2a025 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			pinctrl-0 = <0xffffffff>;
+		};
+	};
+	__fixups__ {
+		pwm14 = "/fragment@0:target:0";
+		pwm14m0_pins = "/fragment@0/__overlay__:pinctrl-0:0";
+	};
+};

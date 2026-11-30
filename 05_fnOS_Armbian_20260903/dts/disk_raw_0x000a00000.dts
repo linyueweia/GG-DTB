@@ -1,0 +1,171 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: disk:raw@0xa00000 */
+/* 类型: 内嵌 / 残留块 */
+/* dtb 大小: 3584 字节   sha256: 947b9643eca16e0a0a1902dff8e3525a63defdf8c4c517ccf2f53f815b2816f7 */
+/* model: (无) */
+
+/memreserve/	0x00007f43c1fd7000 0x0000000000000e00;
+
+/ {
+	version = <0x00>;
+	totalsize = <0xf3c00>;
+	timestamp = <0x6a8541f0>;
+	description = "FIT Image with ATF/OP-TEE/U-Boot/MCU";
+	#address-cells = <0x01>;
+	images {
+		uboot {
+			data-size = <0x928f4>;
+			data-position = <0x1200>;
+			description = "U-Boot";
+			type = "standalone";
+			arch = "arm64";
+			os = "U-Boot";
+			compression = "gzip";
+			load = <0xa00000>;
+			digest {
+				value = <0xd36484d9 0x84ddcdf5 0x345ce753 0x840431a2 0x915c141b 0x3c089582 0x51890d89 0x2363ad55>;
+				algo = "sha256";
+			};
+			hash {
+				value = <0xa5d549bb 0x562a36cb 0xd6155cd2 0x67787972 0xda039421 0x42f50fa7 0x4d2147fe 0xca74e5c3>;
+				algo = "sha256";
+			};
+		};
+		atf-1 {
+			data-size = <0xe1ad>;
+			data-position = <0x93c00>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "gzip";
+			load = <0x40000>;
+			hash {
+				value = <0x3293c3cb 0x513db8e1 0xf654197 0xb44601c3 0x5591a54b 0x67f0edcb 0xec0d2303 0x19b9cd20>;
+				algo = "sha256";
+			};
+			digest {
+				value = <0x77f66bc3 0xaeddd2e6 0x68229ea9 0x9af4ccbd 0xc23f6d98 0xa506755f 0x3c81e7c3 0xbae85d98>;
+				algo = "sha256";
+			};
+		};
+		atf-2 {
+			data-size = <0xa000>;
+			data-position = <0xa1e00>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0xfdcc1000>;
+			hash {
+				value = <0x5e891e12 0xe9511ff5 0x6b88d153 0xdfdd9222 0x866f059c 0x1325f626 0x9a86e01b 0xbd02a29a>;
+				algo = "sha256";
+			};
+		};
+		atf-3 {
+			data-size = <0x5103>;
+			data-position = <0xabe00>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0x5c000>;
+			hash {
+				value = <0xfc632865 0xba770f00 0xcc112d2b 0x73ec60d1 0xf89119 0x6a5f53a2 0x11d8b979 0xf0c0f634>;
+				algo = "sha256";
+			};
+		};
+		atf-4 {
+			data-size = <0x2000>;
+			data-position = <0xb1000>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0xfdcce000>;
+			hash {
+				value = <0x821ec3fc 0xa7ea302c 0x7a94d46d 0x8267fd14 0x38e1a82d 0x6b7302fd 0xfd305b1c 0xa5dde9ba>;
+				algo = "sha256";
+			};
+		};
+		atf-5 {
+			data-size = <0x2000>;
+			data-position = <0xb3000>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0xfdcd0000>;
+			hash {
+				value = <0x37b2f43b 0xd6ccf0f 0x7080f468 0xa35d4408 0xfdbc3003 0x28420b42 0xafd7b0e8 0xf9c7ef53>;
+				algo = "sha256";
+			};
+		};
+		atf-6 {
+			data-size = <0x1e74>;
+			data-position = <0xb5000>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0x5a000>;
+			hash {
+				value = <0x384b87ec 0x34c5c1df 0x4628aa04 0xefce970d 0x14abec2c 0x23adf18b 0xc3640c05 0x37efd48f>;
+				algo = "sha256";
+			};
+		};
+		optee {
+			data-size = <0x38b59>;
+			data-position = <0xb7000>;
+			description = "OP-TEE";
+			type = "firmware";
+			arch = "arm64";
+			os = "op-tee";
+			compression = "gzip";
+			load = <0x8400000>;
+			digest {
+				value = <0x69cf1dc2 0x1ac0bd1e 0x4a4eec93 0xee35eea2 0x4f117b2 0x16859122 0x6c0d1129 0x83e06992>;
+				algo = "sha256";
+			};
+			hash {
+				value = <0xc6283306 0xc0dfe490 0xba07d44f 0x93b92d6b 0xe601c82a 0x2658f1ac 0x4c3c829 0xd45d4c36>;
+				algo = "sha256";
+			};
+		};
+		fdt {
+			data-size = <0x3a15>;
+			data-position = <0xefc00>;
+			description = "U-Boot dtb";
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			hash {
+				value = <0xa474c6bb 0x6152de71 0xc9b0873a 0xa0c95509 0xb938e47b 0x343d7f80 0x22faef48 0xa9f8248a>;
+				algo = "sha256";
+			};
+		};
+	};
+	configurations {
+		default = "conf";
+		conf {
+			description = "rk3568-evb";
+			rollback-index = <0x00>;
+			firmware = "atf-1";
+			loadables = "uboot", "atf-2", "atf-3", "atf-4", "atf-5", "atf-6", "optee";
+			fdt = "fdt";
+			signature {
+				algo = "sha256,rsa2048";
+				key-name-hint = "dev";
+				sign-images = "firmware", "loadables", "fdt";
+			};
+		};
+	};
+};

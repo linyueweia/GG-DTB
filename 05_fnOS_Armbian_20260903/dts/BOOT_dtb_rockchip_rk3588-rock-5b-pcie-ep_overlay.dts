@@ -1,0 +1,36 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/rk3588-rock-5b-pcie-ep.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 616 字节   sha256: b0700c8e87c53e295e7f83cc95d8b7831070202ddd452e1b1c0a78fe086ab73d */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			rockchip,rx-common-refclk-mode = <0x00 0x00 0x00 0x00>;
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@2 {
+		target = <0xffffffff>;
+		__overlay__ {
+			vpcie3v3-supply = <0xffffffff>;
+			status = "okay";
+		};
+	};
+	__fixups__ {
+		pcie30phy = "/fragment@0:target:0";
+		pcie3x4 = "/fragment@1:target:0";
+		pcie3x4_ep = "/fragment@2:target:0";
+		vcc3v3_pcie30 = "/fragment@2/__overlay__:vpcie3v3-supply:0";
+	};
+};

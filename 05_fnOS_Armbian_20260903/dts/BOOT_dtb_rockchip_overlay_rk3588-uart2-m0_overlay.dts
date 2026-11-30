@@ -1,0 +1,22 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rk3588-uart2-m0.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 311 字节   sha256: 8327fe68bb6ee710960b6cac6ee0b9fa0b24cf81511307afa54fb2837bb1bf1f */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			pinctrl-0 = <0xffffffff>;
+		};
+	};
+	__fixups__ {
+		uart2 = "/fragment@0:target:0";
+		uart2m0_xfer = "/fragment@0/__overlay__:pinctrl-0:0";
+	};
+};

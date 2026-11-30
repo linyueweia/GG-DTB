@@ -1,0 +1,23 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 24.04 (QT6 + LVDS 1920x1080)  |  2025-09-25 */
+/* 源镜像: GB_A588_Ubuntu2404_20250925-113444_QT6_lvds1920x1080_v0.2.img */
+/* 来源位置: rootfs:/usr/lib/linux-image-6.1.84/rockchip/overlay/rk3588-lubancat-pwm13-m2-overlay.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 345 字节   sha256: 6f96872da76e9fbfe53f0f3ecf39134fc2ab680f837ef6bc762472e48abb7a35 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			pinctrl-names = "active";
+			pinctrl-0 = <0xffffffff>;
+		};
+	};
+	__fixups__ {
+		pwm13 = "/fragment@0:target:0";
+		pwm13m2_pins = "/fragment@0/__overlay__:pinctrl-0:0";
+	};
+};

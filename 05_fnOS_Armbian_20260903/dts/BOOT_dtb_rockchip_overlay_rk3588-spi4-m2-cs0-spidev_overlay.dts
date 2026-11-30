@@ -1,0 +1,33 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rk3588-spi4-m2-cs0-spidev.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 623 字节   sha256: 957a50e49b5bd99b2ff6d6dbfcf58d09e7944178fd75c56103326c42911408c3 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0xffffffff 0xffffffff>;
+			max-freq = <0x2faf080>;
+			spidev@0 {
+				compatible = "rockchip,spidev";
+				status = "okay";
+				reg = <0x00>;
+				spi-max-frequency = <0x2faf080>;
+			};
+		};
+	};
+	__fixups__ {
+		spi4 = "/fragment@0:target:0";
+		spi4m2_cs0 = "/fragment@0/__overlay__:pinctrl-0:0";
+		spi4m2_pins = "/fragment@0/__overlay__:pinctrl-0:4";
+	};
+};

@@ -1,0 +1,101 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 24.04 (QT6 + LVDS 1920x1080)  |  2025-09-25 */
+/* 源镜像: GB_A588_Ubuntu2404_20250925-113444_QT6_lvds1920x1080_v0.2.img */
+/* 来源位置: userdata:raw@0x24591e226 */
+/* 类型: 内嵌 / 残留块 */
+/* dtb 大小: 1971 字节   sha256: b694d184c4039382915609bbdb9858807f56eb3d463f78f9fa019f363232faf5 */
+/* model: (无) */
+
+/ {
+	version = <0x00>;
+	totalsize = <0x1851eb>;
+	timestamp = <0x68214c15>;
+	description = "FIT Image with ATF/OP-TEE/U-Boot/MCU";
+	#address-cells = <0x01>;
+	images {
+		uboot {
+			data-size = <0x140a00>;
+			data-offset = <0x00>;
+			description = "U-Boot";
+			type = "standalone";
+			arch = "arm64";
+			os = "U-Boot";
+			compression = "none";
+			load = <0x200000>;
+			hash {
+				value = <0xf1cff56d 0x9725936a 0x6af13a5f 0xe2737001 0x796f44e5 0xf182a60b 0x15dd3635 0x442ed99>;
+				algo = "sha256";
+			};
+		};
+		atf-1 {
+			data-size = <0x3203c>;
+			data-offset = <0x140a00>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0x40000>;
+			hash {
+				value = <0x6a4a192c 0x104cc98c 0x4b7e63ad 0xc6728b2 0x7b1af0a9 0x5fb9555b 0x19faf55f 0x8cf5871c>;
+				algo = "sha256";
+			};
+		};
+		atf-2 {
+			data-size = <0x9000>;
+			data-offset = <0x172c00>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0xff100000>;
+			hash {
+				value = <0x70505bb7 0x64db81a6 0x65c8bba4 0x953d804e 0xd9eab580 0xd5428888 0xa4436121 0xeff11c50>;
+				algo = "sha256";
+			};
+		};
+		atf-3 {
+			data-size = <0x6000>;
+			data-offset = <0x17bc00>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0xf0000>;
+			hash {
+				value = <0x569ee960 0x47e8ff06 0x9a6f89d1 0xf62a5301 0x33c3e0af 0xc74da495 0x8519da2b 0x51ec57d6>;
+				algo = "sha256";
+			};
+		};
+		fdt {
+			data-size = <0x2da4>;
+			data-offset = <0x181c00>;
+			description = "U-Boot dtb";
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			hash {
+				value = <0xd142e75c 0xde8a811a 0xb8dde553 0x6f746aec 0xcb0934ba 0x282007f4 0xc0df4df5 0x48c49caf>;
+				algo = "sha256";
+			};
+		};
+	};
+	configurations {
+		default = "conf";
+		conf {
+			description = "rk3588s-lubancat-4";
+			rollback-index = <0x00>;
+			firmware = "atf-1";
+			loadables = "uboot", "atf-2", "atf-3";
+			fdt = "fdt";
+			signature {
+				algo = "sha256,rsa2048";
+				key-name-hint = "dev";
+				sign-images = "fdt", "firmware", "loadables";
+			};
+		};
+	};
+};

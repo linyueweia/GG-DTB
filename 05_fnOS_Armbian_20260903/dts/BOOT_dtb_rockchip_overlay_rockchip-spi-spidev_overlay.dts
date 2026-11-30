@@ -1,0 +1,79 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rockchip-spi-spidev.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 1282 字节   sha256: b38c750d23f5a757e67ffba49e9930ef352ca4a72926b49a57b67559df8d47d8 */
+/* model: (无) */
+
+/ {
+	compatible = "rockchip,rk3399";
+	fragment@0 {
+		target-path = "/aliases";
+		__overlay__ {
+			spi0 = "/spi@ff1c0000";
+			spi1 = "/spi@ff1d0000";
+			spi2 = "/spi@ff1e0000";
+			spi3 = "/spi@ff1f0000";
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			spidev@0 {
+				compatible = "spidev";
+				status = "disabled";
+				reg = <0x00>;
+				spi-max-frequency = <0x989680>;
+			};
+		};
+	};
+	fragment@2 {
+		target = <0xffffffff>;
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			spidev@0 {
+				compatible = "spidev";
+				status = "disabled";
+				reg = <0x00>;
+				spi-max-frequency = <0x989680>;
+			};
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			spidev@0 {
+				compatible = "spidev";
+				status = "disabled";
+				reg = <0x00>;
+				spi-max-frequency = <0x989680>;
+			};
+		};
+	};
+	fragment@4 {
+		target = <0xffffffff>;
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			spidev@0 {
+				compatible = "spidev";
+				status = "disabled";
+				reg = <0x00>;
+				spi-max-frequency = <0x989680>;
+			};
+		};
+	};
+	__fixups__ {
+		spi0 = "/fragment@1:target:0";
+		spi1 = "/fragment@2:target:0";
+		spi2 = "/fragment@3:target:0";
+		spi3 = "/fragment@4:target:0";
+	};
+};

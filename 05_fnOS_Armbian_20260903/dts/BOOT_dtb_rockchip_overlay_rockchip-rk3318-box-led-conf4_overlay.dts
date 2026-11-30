@@ -1,0 +1,49 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rockchip-rk3318-box-led-conf4.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 883 字节   sha256: 1c39a67a64af72e9c4e254767c7557e7c0d9321eec13d18dc67ecca2e6f08ca2 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			working {
+				gpios = <0xffffffff 0x17 0x00>;
+				linux,default-trigger = "mmc2";
+			};
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@2 {
+		target = <0xffffffff>;
+		__overlay__ {
+			rockchip,default-sample-phase = <0x70>;
+			sd-uhs-sdr50;
+			mmc-pwrseq = <0xffffffff>;
+			status = "okay";
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	__fixups__ {
+		gpio_led = "/fragment@0:target:0";
+		gpio2 = "/fragment@0/__overlay__/working:gpios:0";
+		sdio = "/fragment@1:target:0";
+		sdio_ext = "/fragment@2:target:0";
+		sdio_pwrseq = "/fragment@2/__overlay__:mmc-pwrseq:0";
+		sdmmc_ext = "/fragment@3:target:0";
+	};
+};

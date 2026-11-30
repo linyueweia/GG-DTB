@@ -1,0 +1,27 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rk3568-h69k-disable-sata.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 356 字节   sha256: f82d1ce674703789e693f63bc747860a3f5589e7a763998259a92bd1f40a34e4 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	__fixups__ {
+		vcc5v0_sata = "/fragment@0:target:0";
+		sata0 = "/fragment@1:target:0";
+	};
+};

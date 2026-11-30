@@ -1,0 +1,117 @@
+/dts-v1/;
+
+/* GG-DTB  |  Android 12  |  2025-12-19 */
+/* 源镜像: GB-RK3588-12-20251219.103329-nf658bf75-ALL-A-CM-D-G-Q-EN-MOB-b.img */
+/* 来源位置: uboot:FIT header */
+/* 类型: FIT 容器头 */
+/* dtb 大小: 2560 字节   sha256: 7893cc149d5c28a06acc27cfa7e0f3f68ad5ed883d7bacef6c789fb31d6cd209 */
+/* model: (无) */
+
+/memreserve/	0x00007f06ff1fd000 0x0000000000000a00;
+
+/ {
+	version = <0x00>;
+	totalsize = <0x1ed800>;
+	timestamp = <0x6944b901>;
+	description = "FIT Image with ATF/OP-TEE/U-Boot/MCU";
+	#address-cells = <0x01>;
+	images {
+		uboot {
+			data-size = <0x1476e8>;
+			data-position = <0x1000>;
+			description = "U-Boot";
+			type = "standalone";
+			arch = "arm64";
+			os = "U-Boot";
+			compression = "none";
+			load = <0x200000>;
+			hash {
+				value = <0x73283132 0xc14835f6 0x9cc7819f 0xd8678e27 0xa2b84958 0xbd74f843 0xc4b55d09 0xa372e663>;
+				algo = "sha256";
+			};
+		};
+		atf-1 {
+			data-size = <0x22064>;
+			data-position = <0x148800>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0x40000>;
+			hash {
+				value = <0x30c92b64 0x5659630 0x85459a93 0x117ddf75 0x2a94daae 0xe066916f 0xa3eb86bd 0x4fecfdaf>;
+				algo = "sha256";
+			};
+		};
+		atf-2 {
+			data-size = <0x9000>;
+			data-position = <0x16aa00>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0xff100000>;
+			hash {
+				value = <0x3b4a897c 0x19d09194 0xfeadc512 0xa8616729 0x8dde609c 0x25e677f0 0xceca4b4 0x6fa987e2>;
+				algo = "sha256";
+			};
+		};
+		atf-3 {
+			data-size = <0x6000>;
+			data-position = <0x173a00>;
+			description = "ARM Trusted Firmware";
+			type = "firmware";
+			arch = "arm64";
+			os = "arm-trusted-firmware";
+			compression = "none";
+			load = <0xf0000>;
+			hash {
+				value = <0xb2af21b5 0x499777f 0x862cc9d8 0xd6ca9707 0x248694b7 0x39badbe8 0x75e3b683 0x4ae77e0d>;
+				algo = "sha256";
+			};
+		};
+		optee {
+			data-size = <0x71998>;
+			data-position = <0x179a00>;
+			description = "OP-TEE";
+			type = "firmware";
+			arch = "arm64";
+			os = "op-tee";
+			compression = "none";
+			load = <0x8400000>;
+			hash {
+				value = <0x66e30bf9 0xe879405a 0x49797aaa 0x6c08ca1c 0x41aa3254 0x43e910af 0x42e3df30 0x9e65909b>;
+				algo = "sha256";
+			};
+		};
+		fdt {
+			data-size = <0x1fcd>;
+			data-position = <0x1eb400>;
+			description = "U-Boot dtb";
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			hash {
+				value = <0x8ecccd16 0xd2f12c4f 0x5639c386 0xe51f206e 0xb6796384 0x95283d92 0x97497ddf 0xb0aae01a>;
+				algo = "sha256";
+			};
+		};
+	};
+	configurations {
+		default = "conf";
+		conf {
+			description = "rk3588-evb";
+			rollback-index = <0x00>;
+			firmware = "atf-1";
+			loadables = "uboot", "atf-2", "atf-3", "optee";
+			fdt = "fdt";
+			signature {
+				algo = "sha256,rsa2048";
+				key-name-hint = "dev";
+				sign-images = "firmware", "loadables", "fdt";
+			};
+		};
+	};
+};

@@ -1,0 +1,113 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rk3588-full-cpufreq.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 1917 字节   sha256: 2c55160068f0aa852e867fcc956089bb19d640990edd17da030eab6624407355 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			regulator-max-microvolt = <0x10c8e0>;
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			regulator-max-microvolt = <0x10c8e0>;
+		};
+	};
+	fragment@2 {
+		target = <0xffffffff>;
+		__overlay__ {
+			compatible = "operating-points-v2";
+			opp-shared;
+			opp-1200000000 {
+				opp-hz = <0x00 0x47868c00>;
+				opp-microvolt = <0xa4cb8 0xa4cb8 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-1416000000 {
+				opp-hz = <0x00 0x54667200>;
+				opp-microvolt = <0xb1008 0xb1008 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-1608000000 {
+				opp-hz = <0x00 0x5fd82200>;
+				opp-microvolt = <0xba284 0xba284 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-1800000000 {
+				opp-hz = <0x00 0x6b49d200>;
+				opp-microvolt = <0xcf850 0xcf850 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-2016000000 {
+				opp-hz = <0x00 0x7829b800>;
+				opp-microvolt = <0xe1d48 0xe1d48 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-2208000000 {
+				opp-hz = <0x00 0x839b6800>;
+				opp-microvolt = <0xf116c 0xf116c 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-2400000000 {
+				opp-hz = <0x00 0x8f0d1800>;
+				opp-microvolt = <0x10c8e0 0x10c8e0 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			compatible = "operating-points-v2";
+			opp-shared;
+			opp-1200000000 {
+				opp-hz = <0x00 0x47868c00>;
+				opp-microvolt = <0xa4cb8 0xa4cb8 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-1416000000 {
+				opp-hz = <0x00 0x54667200>;
+				opp-microvolt = <0xb1008 0xb1008 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-1608000000 {
+				opp-hz = <0x00 0x5fd82200>;
+				opp-microvolt = <0xba284 0xba284 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-1800000000 {
+				opp-hz = <0x00 0x6b49d200>;
+				opp-microvolt = <0xcf850 0xcf850 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-2016000000 {
+				opp-hz = <0x00 0x7829b800>;
+				opp-microvolt = <0xe1d48 0xe1d48 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-2208000000 {
+				opp-hz = <0x00 0x839b6800>;
+				opp-microvolt = <0xf116c 0xf116c 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+			opp-2400000000 {
+				opp-hz = <0x00 0x8f0d1800>;
+				opp-microvolt = <0x10c8e0 0x10c8e0 0x10c8e0>;
+				clock-latency-ns = <0x9c40>;
+			};
+		};
+	};
+	__fixups__ {
+		vdd_cpu_big0_s0 = "/fragment@0:target:0";
+		vdd_cpu_big1_s0 = "/fragment@1:target:0";
+		cluster1_opp_table = "/fragment@2:target:0";
+		cluster2_opp_table = "/fragment@3:target:0";
+	};
+};

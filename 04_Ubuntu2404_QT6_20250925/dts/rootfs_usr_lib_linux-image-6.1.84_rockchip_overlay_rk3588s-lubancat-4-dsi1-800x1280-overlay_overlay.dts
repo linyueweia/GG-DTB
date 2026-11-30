@@ -1,0 +1,168 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 24.04 (QT6 + LVDS 1920x1080)  |  2025-09-25 */
+/* 源镜像: GB_A588_Ubuntu2404_20250925-113444_QT6_lvds1920x1080_v0.2.img */
+/* 来源位置: rootfs:/usr/lib/linux-image-6.1.84/rockchip/overlay/rk3588s-lubancat-4-dsi1-800x1280-overlay.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 4626 字节   sha256: 169743ac14c499ea2acd23a0f8ed0ed2d02f397856e7369a0ada21662ecba9b4 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			connect = <0xffffffff>;
+		};
+	};
+	fragment@2 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			panel@0 {
+				status = "okay";
+				compatible = "simple-panel-dsi";
+				reg = <0x00>;
+				backlight = <0xffffffff>;
+				power-supply = <0xffffffff>;
+				reset-gpios = <0xffffffff 0x1b 0x01>;
+				enable-delay-ms = <0x23>;
+				prepare-delay-ms = <0x06>;
+				reset-delay-ms = <0x00>;
+				init-delay-ms = <0x14>;
+				unprepare-delay-ms = <0x00>;
+				disable-delay-ms = <0x14>;
+				size,width = <0x4a>;
+				size,height = <0x85>;
+				dsi,flags = <0xa03>;
+				dsi,format = <0x00>;
+				dsi,lanes = <0x04>;
+				panel-init-sequence = <0x390504ff 0x98810315 0x5020100 0x15050202 0x150502 0x3531505 0x204d315 0x5020500 0x15050206 0xd150502 0x7081505 0x2080015 0x5020900 0x1505020a 0x150502 0xb001505 0x20c0015 0x5020d00 0x1505020e 0x150502 0xf281505 0x2102815 0x5021100 0x15050212 0x150502 0x13001505 0x2140015 0x5021500 0x15050216 0x150502 0x17001505 0x2180015 0x5021900 0x1505021a 0x150502 0x1b001505 0x21d0015 0x5021e40 0x1505021f 0x80150502 0x20061505 0x2210115 0x5022200 0x15050223 0x150502 0x24001505 0x2250015 0x5022600 0x15050227 0x150502 0x28331505 0x2293315 0x5022a00 0x1505022b 0x150502 0x2c001505 0x22d0015 0x5022e00 0x1505022f 0x150502 0x30001505 0x2310015 0x5023200 0x15050233 0x150502 0x34031505 0x2350015 0x5023600 0x15050237 0x150502 0x38961505 0x2390015 0x5023a00 0x1505023b 0x150502 0x3c001505 0x23d0015 0x5023e00 0x1505023f 0x150502 0x40001505 0x2410015 0x5024200 0x15050243 0x150502 0x44001505 0x2500015 0x5025123 0x15050252 0x45150502 0x53671505 0x2548915 0x50255ab 0x15050256 0x1150502 0x57231505 0x2584515 0x5025967 0x1505025a 0x89150502 0x5bab1505 0x25ccd15 0x5025def 0x1505025e 0x150502 0x5f081505 0x2600815 0x5026106 0x15050262 0x6150502 0x63011505 0x2640115 0x5026500 0x15050266 0x150502 0x67021505 0x2681515 0x5026915 0x1505026a 0x14150502 0x6b141505 0x26c0d15 0x5026d0d 0x1505026e 0xc150502 0x6f0c1505 0x2700f15 0x502710f 0x15050272 0xe150502 0x730e1505 0x2740215 0x5027508 0x15050276 0x8150502 0x77061505 0x2780615 0x5027901 0x1505027a 0x1150502 0x7b001505 0x27c0015 0x5027d02 0x1505027e 0x15150502 0x7f151505 0x2801415 0x5028114 0x15050282 0xd150502 0x830d1505 0x2840c15 0x502850c 0x15050286 0xf150502 0x870f1505 0x2880e15 0x502890e 0x1505028a 0x2390504 0xff988104 0x1505026e 0x2b150502 0x6f371505 0x23a2415 0x5028d1a 0x15050287 0xba150502 0xb2d11505 0x2880b15 0x5023801 0x15050239 0x150502 0xb5021505 0x2312515 0x5023b98 0x390504ff 0x98810115 0x502220a 0x15050231 0x150502 0x533d1505 0x2553d15 0x50250b5 0x15050251 0xad150502 0x60061505 0x2622015 0x502a000 0x150502a1 0x21150502 0xa2351505 0x2a31915 0x502a41e 0x150502a5 0x33150502 0xa6271505 0x2a72615 0x502a8af 0x150502a9 0x1b150502 0xaa271505 0x2ab8d15 0x502ac1a 0x150502ad 0x1b150502 0xae501505 0x2af2615 0x502b02b 0x150502b1 0x54150502 0xb25e1505 0x2b32315 0x502c000 0x150502c1 0x21150502 0xc2351505 0x2c31915 0x502c41e 0x150502c5 0x33150502 0xc6271505 0x2c72615 0x502c8af 0x150502c9 0x1b150502 0xca271505 0x2cb8d15 0x502cc1a 0x150502cd 0x1b150502 0xce501505 0x2cf2615 0x502d02b 0x150502d1 0x54150502 0xd25e1505 0x2d32339 0x504ff98 0x81001578 0x2110015 0x5022900>;
+				panel-exit-sequence = <0x5780128 0x5000110>;
+				phandle = <0x04>;
+				display-timings {
+					native-mode = <0x01>;
+					phandle = <0x05>;
+					timing0 {
+						clock-frequency = <0x3fe56c0>;
+						hactive = <0x320>;
+						vactive = <0x500>;
+						hsync-len = <0x18>;
+						hback-porch = <0x18>;
+						hfront-porch = <0x0c>;
+						vsync-len = <0x02>;
+						vback-porch = <0x09>;
+						vfront-porch = <0x07>;
+						hsync-active = <0x00>;
+						vsync-active = <0x00>;
+						de-active = <0x00>;
+						pixelclk-active = <0x00>;
+						phandle = <0x01>;
+					};
+				};
+				ports {
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+					port@0 {
+						reg = <0x00>;
+						endpoint {
+							remote-endpoint = <0x02>;
+							phandle = <0x03>;
+						};
+					};
+				};
+			};
+			ports {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				port@1 {
+					reg = <0x01>;
+					endpoint {
+						remote-endpoint = <0x03>;
+						phandle = <0x02>;
+					};
+				};
+			};
+		};
+	};
+	fragment@4 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0xffffffff>;
+			gt911@5d {
+				status = "okay";
+				compatible = "goodix,gt911";
+				reg = <0x5d>;
+				interrupt-parent = <0xffffffff>;
+				interrupts = <0x14 0x08>;
+				reset-gpios = <0xffffffff 0x15 0x01>;
+				irq-gpios = <0xffffffff 0x14 0x00>;
+				phandle = <0x06>;
+			};
+		};
+	};
+	__symbols__ {
+		dsi1_panel = "/fragment@3/__overlay__/panel@0";
+		disp1_timings0 = "/fragment@3/__overlay__/panel@0/display-timings";
+		dsi1_timing0 = "/fragment@3/__overlay__/panel@0/display-timings/timing0";
+		panel_in_dsi1 = "/fragment@3/__overlay__/panel@0/ports/port@0/endpoint";
+		dsi1_out_panel = "/fragment@3/__overlay__/ports/port@1/endpoint";
+		gt911_dsi1 = "/fragment@4/__overlay__/gt911@5d";
+	};
+	__fixups__ {
+		mipi_dcphy1 = "/fragment@0:target:0";
+		route_dsi1 = "/fragment@1:target:0";
+		vp3_out_dsi1 = "/fragment@1/__overlay__:connect:0";
+		dsi1_in_vp3 = "/fragment@2:target:0";
+		dsi1 = "/fragment@3:target:0";
+		backlight1 = "/fragment@3/__overlay__/panel@0:backlight:0";
+		mipi_dsi1_power = "/fragment@3/__overlay__/panel@0:power-supply:0";
+		gpio0 = "/fragment@3/__overlay__/panel@0:reset-gpios:0";
+		i2c6 = "/fragment@4:target:0";
+		i2c6m3_xfer = "/fragment@4/__overlay__:pinctrl-0:0";
+		gpio3 = "/fragment@4/__overlay__/gt911@5d:interrupt-parent:0", "/fragment@4/__overlay__/gt911@5d:reset-gpios:0", "/fragment@4/__overlay__/gt911@5d:irq-gpios:0";
+	};
+	__local_fixups__ {
+		fragment@3 {
+			__overlay__ {
+				panel@0 {
+					display-timings {
+						native-mode = <0x00>;
+					};
+					ports {
+						port@0 {
+							endpoint {
+								remote-endpoint = <0x00>;
+							};
+						};
+					};
+				};
+				ports {
+					port@1 {
+						endpoint {
+							remote-endpoint = <0x00>;
+						};
+					};
+				};
+			};
+		};
+	};
+};

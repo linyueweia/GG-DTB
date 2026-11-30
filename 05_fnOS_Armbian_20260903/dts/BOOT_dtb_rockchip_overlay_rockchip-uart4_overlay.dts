@@ -1,0 +1,28 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rockchip-uart4.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 384 字节   sha256: 3b7ed13c2a692802634e09d53097e42517c71e7e0a25786eeab35beea3218d99 */
+/* model: (无) */
+
+/ {
+	compatible = "rockchip,rk3399";
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+	__fixups__ {
+		spi1 = "/fragment@0:target:0";
+		uart4 = "/fragment@1:target:0";
+	};
+};

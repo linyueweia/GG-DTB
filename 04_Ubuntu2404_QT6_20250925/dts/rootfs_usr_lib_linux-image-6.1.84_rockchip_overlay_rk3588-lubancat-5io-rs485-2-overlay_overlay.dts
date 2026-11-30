@@ -1,0 +1,48 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 24.04 (QT6 + LVDS 1920x1080)  |  2025-09-25 */
+/* 源镜像: GB_A588_Ubuntu2404_20250925-113444_QT6_lvds1920x1080_v0.2.img */
+/* 来源位置: rootfs:/usr/lib/linux-image-6.1.84/rockchip/overlay/rk3588-lubancat-5io-rs485-2-overlay.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 923 字节   sha256: ac6b1a217b8c61e6fda113e1c2f3d0f084c83ca50513149460fa8ffe71be3709 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			pinctrl-names = "default";
+			pinctrl-0 = <0xffffffff 0x01>;
+			rs485-de-gpios = <0xffffffff 0x18 0x00>;
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			rs485_rts {
+				rs485_2_rts {
+					rockchip,pins = <0x03 0x18 0x00 0xffffffff>;
+					phandle = <0x01>;
+				};
+			};
+		};
+	};
+	__symbols__ {
+		rs485_2_rts = "/fragment@1/__overlay__/rs485_rts/rs485_2_rts";
+	};
+	__fixups__ {
+		uart7 = "/fragment@0:target:0";
+		uart7m2_xfer = "/fragment@0/__overlay__:pinctrl-0:0";
+		gpio3 = "/fragment@0/__overlay__:rs485-de-gpios:0";
+		pinctrl = "/fragment@1:target:0";
+		pcfg_pull_none = "/fragment@1/__overlay__/rs485_rts/rs485_2_rts:rockchip,pins:12";
+	};
+	__local_fixups__ {
+		fragment@0 {
+			__overlay__ {
+				pinctrl-0 = <0x04>;
+			};
+		};
+	};
+};

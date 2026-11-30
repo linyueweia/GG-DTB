@@ -1,0 +1,34 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 24.04 (QT6 + LVDS 1920x1080)  |  2025-09-25 */
+/* 源镜像: GB_A588_Ubuntu2404_20250925-113444_QT6_lvds1920x1080_v0.2.img */
+/* 来源位置: rootfs:/usr/lib/linux-image-6.1.84/rockchip/overlay/rk3588-lubancat-spi1-m1-gpio-cs-overlay.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 688 字节   sha256: f4d853673ae262f65a7e3deff45bfcc5ffed6879b9b443cafb930d5ff0d79975 */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			status = "okay";
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0xffffffff 0xffffffff>;
+			cs-gpios = <0xffffffff 0x06 0x01>;
+			num-cs = <0x01>;
+			spi_dev@0 {
+				compatible = "rockchip,spidev";
+				reg = <0x00>;
+				spi-max-frequency = <0x16e3600>;
+			};
+		};
+	};
+	__fixups__ {
+		spi1 = "/fragment@0:target:0";
+		spi1m1_cs0 = "/fragment@0/__overlay__:pinctrl-0:0";
+		spi1m1_pins = "/fragment@0/__overlay__:pinctrl-0:4";
+		gpio3 = "/fragment@0/__overlay__:cs-gpios:0";
+	};
+};

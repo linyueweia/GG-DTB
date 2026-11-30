@@ -1,0 +1,85 @@
+/dts-v1/;
+
+/* GG-DTB  |  Ubuntu 24.04 (QT6 + LVDS 1920x1080)  |  2025-09-25 */
+/* 源镜像: GB_A588_Ubuntu2404_20250925-113444_QT6_lvds1920x1080_v0.2.img */
+/* 来源位置: recovery:FIT header */
+/* 类型: FIT 容器头 */
+/* dtb 大小: 2048 字节   sha256: 8806fa1941959e84306452bb736c849df26a65bbaf10a6643c36d775ca6e480d */
+/* model: (无) */
+
+/memreserve/	0x00007f9b6165b000 0x0000000000000800;
+
+/ {
+	version = <0x00>;
+	totalsize = <0x2e37e00>;
+	timestamp = <0x68033d69>;
+	description = "U-Boot FIT source file for arm";
+	images {
+		fdt {
+			data-size = <0x39656>;
+			data-position = <0x800>;
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			load = <0xffffff00>;
+			hash {
+				value = <0x7402988b 0xa9a6e389 0x35ae24cf 0xb1c02a3f 0x55833da3 0x8c91da1b 0x7c3d45d2 0x43c9d5f2>;
+				algo = "sha256";
+			};
+		};
+		kernel {
+			data-size = <0x275e200>;
+			data-position = <0x3a000>;
+			type = "kernel";
+			arch = "arm64";
+			os = "linux";
+			compression = "none";
+			entry = <0xffffff01>;
+			load = <0xffffff01>;
+			hash {
+				value = <0x621c0e3c 0xd9a47637 0x851fc622 0xc148dbce 0x8350893f 0x15a10939 0xf1706fb6 0xcb47518f>;
+				algo = "sha256";
+			};
+		};
+		ramdisk {
+			data-size = <0x65cbae>;
+			data-position = <0x2798200>;
+			type = "ramdisk";
+			arch = "arm64";
+			os = "linux";
+			compression = "none";
+			load = <0xffffff02>;
+			hash {
+				value = <0x374dce7f 0xa7ad47e3 0x971b8f7b 0x5bd95a55 0xef5cc9f 0xa689e5f4 0x6a78c5eb 0xb1ff9fcd>;
+				algo = "sha256";
+			};
+		};
+		resource {
+			data-size = <0x42c00>;
+			data-position = <0x2df4e00>;
+			type = "multi";
+			arch = "arm64";
+			compression = "none";
+			hash {
+				value = <0x1fd141ec 0x266a9c8c 0x366a152 0x2dd00d5 0x2a280e62 0x2b547ad1 0xe29900e6 0x3371d847>;
+				algo = "sha256";
+			};
+		};
+	};
+	configurations {
+		default = "conf";
+		conf {
+			rollback-index = <0x00>;
+			fdt = "fdt";
+			kernel = "kernel";
+			ramdisk = "ramdisk";
+			multi = "resource";
+			signature {
+				algo = "sha256,rsa2048";
+				padding = "pss";
+				key-name-hint = "dev";
+				sign-images = "fdt", "kernel", "ramdisk", "multi";
+			};
+		};
+	};
+};

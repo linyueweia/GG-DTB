@@ -1,0 +1,123 @@
+/dts-v1/;
+
+/* GG-DTB  |  fnOS / Armbian (整盘 eMMC 镜像)  |  2026-09-03 */
+/* 源镜像: GB-FNNAS-A588-EMMC-20260903-120645.img */
+/* 来源位置: BOOT:/dtb/rockchip/overlay/rockchip-rk3318-box-wlan-ap6334.dtbo */
+/* 类型: 设备树叠加层 */
+/* dtb 大小: 3194 字节   sha256: e9bfb08927da725dd3d7a400207704423ea3c395f9a02e79741efe12b7ac390f */
+/* model: (无) */
+
+/ {
+	fragment@0 {
+		target = <0xffffffff>;
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			sd-uhs-sdr12;
+			sd-uhs-sdr25;
+			sd-uhs-sdr50;
+			sd-uhs-sdr104;
+			wifi@1 {
+				reg = <0x01>;
+				compatible = "brcm,bcm4329-fmac";
+				interrupt-parent = <0xffffffff>;
+				interrupt-names = "host_wake";
+				interrupts = <0x13 0x08>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0xffffffff>;
+				phandle = <0x04>;
+			};
+		};
+	};
+	fragment@1 {
+		target = <0xffffffff>;
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			sd-uhs-sdr12;
+			sd-uhs-sdr25;
+			sd-uhs-sdr50;
+			sd-uhs-sdr104;
+			wifi@1 {
+				reg = <0x01>;
+				compatible = "brcm,bcm4329-fmac";
+				interrupt-parent = <0xffffffff>;
+				interrupt-names = "host_wake";
+				interrupts = <0x01 0x08>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0xffffffff>;
+				phandle = <0x05>;
+			};
+		};
+	};
+	fragment@2 {
+		target = <0xffffffff>;
+		__overlay__ {
+			pinctrl-names = "default";
+			pinctrl-0 = <0xffffffff 0xffffffff 0xffffffff>;
+			bluetooth {
+				compatible = "brcm,bcm4334b0-bt", "brcm,bcm4330-bt";
+				max-speed = <0x3d0900>;
+				shutdown-gpios = <0xffffffff 0x15 0x00>;
+				device-wakeup-gpios = <0xffffffff 0x17 0x00>;
+				vbat-supply = <0xffffffff>;
+				vddio-supply = <0xffffffff>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x01 0x02 0x03>;
+				brcm,bt-pcm-int-params = [01 02 00 01 01];
+			};
+		};
+	};
+	fragment@3 {
+		target = <0xffffffff>;
+		__overlay__ {
+			bluetooth {
+				bt-enable {
+					rockchip,pins = <0x01 0x15 0x00 0xffffffff>;
+					phandle = <0x01>;
+				};
+				bt-device-wake {
+					rockchip,pins = <0x01 0x17 0x00 0xffffffff>;
+					phandle = <0x03>;
+				};
+				bt-host-wake {
+					rockchip,pins = <0x01 0x1a 0x00 0xffffffff>;
+					phandle = <0x02>;
+				};
+			};
+		};
+	};
+	__symbols__ {
+		brcmf_sdio = "/fragment@0/__overlay__/wifi@1";
+		brcmf_ext = "/fragment@1/__overlay__/wifi@1";
+		bt_reg_on_h = "/fragment@3/__overlay__/bluetooth/bt-enable";
+		bt_device_wake_l = "/fragment@3/__overlay__/bluetooth/bt-device-wake";
+		bt_host_wake_l = "/fragment@3/__overlay__/bluetooth/bt-host-wake";
+	};
+	__fixups__ {
+		sdio = "/fragment@0:target:0";
+		gpio1 = "/fragment@0/__overlay__/wifi@1:interrupt-parent:0", "/fragment@2/__overlay__/bluetooth:shutdown-gpios:0", "/fragment@2/__overlay__/bluetooth:device-wakeup-gpios:0";
+		sdio_host_wake = "/fragment@0/__overlay__/wifi@1:pinctrl-0:0";
+		sdio_ext = "/fragment@1:target:0";
+		gpio3 = "/fragment@1/__overlay__/wifi@1:interrupt-parent:0";
+		sdio_host_wake_ext = "/fragment@1/__overlay__/wifi@1:pinctrl-0:0";
+		uart0 = "/fragment@2:target:0";
+		uart0_xfer = "/fragment@2/__overlay__:pinctrl-0:0";
+		uart0_rts = "/fragment@2/__overlay__:pinctrl-0:4";
+		uart0_cts = "/fragment@2/__overlay__:pinctrl-0:8";
+		vcc_io = "/fragment@2/__overlay__/bluetooth:vbat-supply:0";
+		vcc_18 = "/fragment@2/__overlay__/bluetooth:vddio-supply:0";
+		pinctrl = "/fragment@3:target:0";
+		pcfg_pull_down = "/fragment@3/__overlay__/bluetooth/bt-enable:rockchip,pins:12";
+		pcfg_pull_none = "/fragment@3/__overlay__/bluetooth/bt-device-wake:rockchip,pins:12", "/fragment@3/__overlay__/bluetooth/bt-host-wake:rockchip,pins:12";
+	};
+	__local_fixups__ {
+		fragment@2 {
+			__overlay__ {
+				bluetooth {
+					pinctrl-0 = <0x00 0x04 0x08>;
+				};
+			};
+		};
+	};
+};
